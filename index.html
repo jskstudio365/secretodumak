@@ -37,18 +37,18 @@ if(window.wcs) {
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root {
-    --bg: #f3f1ff;
+    --bg: #b9cdb3;
     --surface: #ffffff;
-    --ink: #1a1633;
-    --muted: #6c6890;
-    --line: #e4e0f7;
-    --indigo: #5b4cf5;
-    --violet: #b04cf0;
-    --pink: #ff4d8d;
-    --orange: #ff8a3d;
-    --cyan: #1ec8e8;
-    --grad: linear-gradient(100deg, var(--indigo), var(--violet) 50%, var(--pink));
-    --ad-line: #cfc9ee;
+    --ink: #08170e;
+    --muted: #3a5443;
+    --line: #a3bb9b;
+    --forest: #0d4d29;
+    --leaf: #1f6f2e;
+    --lime: #528b1d;
+    --sun: #c4961f;
+    --mint: #138260;
+    --grad: linear-gradient(100deg, var(--forest), var(--leaf) 50%, var(--lime));
+    --ad-line: #7fa375;
     --radius: 22px;
   }
 
@@ -73,10 +73,10 @@ if(window.wcs) {
     inset: 0;
     z-index: -1;
     background:
-      radial-gradient(520px 420px at 8% 6%,  rgba(91, 76, 245, .22), transparent 70%),
-      radial-gradient(560px 460px at 94% 12%, rgba(255, 77, 141, .20), transparent 70%),
-      radial-gradient(600px 500px at 80% 92%, rgba(30, 200, 232, .20), transparent 70%),
-      radial-gradient(500px 420px at 6% 88%,  rgba(255, 138, 61, .16), transparent 70%);
+      radial-gradient(520px 420px at 8% 6%,  rgba(13, 77, 41, .34), transparent 70%),
+      radial-gradient(560px 460px at 94% 12%, rgba(82, 139, 29, .34), transparent 70%),
+      radial-gradient(600px 500px at 80% 92%, rgba(19, 130, 96, .30), transparent 70%),
+      radial-gradient(500px 420px at 6% 88%,  rgba(196, 150, 31, .24), transparent 70%);
   }
 
   a { color: inherit; text-decoration: none; }
@@ -101,7 +101,7 @@ if(window.wcs) {
     -webkit-background-clip: text;
             background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 10px 24px rgba(176, 76, 240, .28));
+    filter: drop-shadow(0 10px 24px rgba(31, 138, 76, .28));
   }
 
   .tagline {
@@ -121,12 +121,12 @@ if(window.wcs) {
     pointer-events: none;
     animation: float 7s ease-in-out infinite;
   }
-  .s1 { width: 64px;  height: 64px;  left: 12%; top: 22%; border-radius: 50%; background: linear-gradient(135deg, var(--cyan), var(--indigo)); animation-delay: 0s; }
-  .s2 { width: 44px;  height: 44px;  left: 22%; bottom: 14%; border-radius: 14px; background: linear-gradient(135deg, var(--orange), var(--pink)); transform: rotate(18deg); animation-delay: -2s; }
-  .s3 { width: 78px;  height: 78px;  right: 13%; top: 16%; border-radius: 26px; background: linear-gradient(135deg, var(--pink), var(--violet)); animation-delay: -4s; }
-  .s4 { width: 38px;  height: 38px;  right: 24%; bottom: 16%; border-radius: 50%; background: linear-gradient(135deg, var(--orange), #ffd23d); animation-delay: -1s; }
-  .s5 { width: 120px; height: 120px; left: 3%;  bottom: 26px; border-radius: 50%; border: 14px solid rgba(91, 76, 245, .18); animation-delay: -3s; }
-  .s6 { width: 100px; height: 100px; right: 3%; bottom: 30px; border-radius: 50%; border: 12px solid rgba(255, 77, 141, .18); animation-delay: -5s; }
+  .s1 { width: 64px;  height: 64px;  left: 12%; top: 22%; border-radius: 50%; background: linear-gradient(135deg, var(--mint), var(--forest)); animation-delay: 0s; }
+  .s2 { width: 44px;  height: 44px;  left: 22%; bottom: 14%; border-radius: 14px; background: linear-gradient(135deg, var(--sun), var(--lime)); transform: rotate(18deg); animation-delay: -2s; }
+  .s3 { width: 78px;  height: 78px;  right: 13%; top: 16%; border-radius: 26px; background: linear-gradient(135deg, var(--lime), var(--leaf)); animation-delay: -4s; }
+  .s4 { width: 38px;  height: 38px;  right: 24%; bottom: 16%; border-radius: 50%; background: linear-gradient(135deg, var(--sun), #c6a23c); animation-delay: -1s; }
+  .s5 { width: 120px; height: 120px; left: 3%;  bottom: 26px; border-radius: 50%; border: 14px solid rgba(13, 77, 41, .34); animation-delay: -3s; }
+  .s6 { width: 100px; height: 100px; right: 3%; bottom: 30px; border-radius: 50%; border: 12px solid rgba(82, 139, 29, .38); animation-delay: -5s; }
 
   @keyframes float {
     0%, 100% { translate: 0 0; }
@@ -215,7 +215,7 @@ if(window.wcs) {
     background:
       linear-gradient(var(--surface), var(--surface)) padding-box,
       linear-gradient(135deg, var(--line), var(--line)) border-box;
-    box-shadow: 0 8px 24px -16px rgba(60, 40, 160, .35);
+    box-shadow: 0 8px 24px -16px rgba(20, 90, 50, .35);
     transition: box-shadow .25s ease;
     -webkit-appearance: none;
             appearance: none;
@@ -226,8 +226,8 @@ if(window.wcs) {
   .search input:focus {
     background:
       linear-gradient(var(--surface), var(--surface)) padding-box,
-      linear-gradient(135deg, var(--cyan), var(--indigo) 40%, var(--pink) 80%, var(--orange)) border-box;
-    box-shadow: 0 14px 32px -14px rgba(120, 60, 220, .5);
+      linear-gradient(135deg, var(--mint), var(--forest) 40%, var(--lime) 80%, var(--sun)) border-box;
+    box-shadow: 0 14px 32px -14px rgba(31, 138, 76, .5);
   }
 
   /* 검색에 맞지 않는 박스는 숨김 */
@@ -262,7 +262,7 @@ if(window.wcs) {
       linear-gradient(var(--surface), var(--surface)) padding-box,
       linear-gradient(135deg, var(--line), var(--line)) border-box;
     overflow: hidden;
-    box-shadow: 0 8px 24px -16px rgba(60, 40, 160, .35);
+    box-shadow: 0 8px 24px -16px rgba(20, 90, 50, .35);
     transition: transform .25s ease, box-shadow .25s ease;
   }
 
@@ -270,12 +270,12 @@ if(window.wcs) {
     transform: translateY(-6px) rotate(-.4deg);
     background:
       linear-gradient(var(--surface), var(--surface)) padding-box,
-      linear-gradient(135deg, var(--cyan), var(--indigo) 40%, var(--pink) 80%, var(--orange)) border-box;
-    box-shadow: 0 22px 40px -16px rgba(120, 60, 220, .5);
+      linear-gradient(135deg, var(--mint), var(--forest) 40%, var(--lime) 80%, var(--sun)) border-box;
+    box-shadow: 0 22px 40px -16px rgba(31, 138, 76, .5);
   }
 
   .card:focus-visible {
-    outline: 3px solid var(--indigo);
+    outline: 3px solid var(--forest);
     outline-offset: 3px;
   }
 
@@ -300,14 +300,14 @@ if(window.wcs) {
   .thumb:empty {
     background:
       radial-gradient(circle at 25% 20%, rgba(255,255,255,.55), transparent 45%),
-      linear-gradient(135deg, var(--c1, var(--indigo)), var(--c2, var(--pink)));
+      linear-gradient(135deg, var(--c1, var(--forest)), var(--c2, var(--lime)));
   }
-  .card:nth-of-type(6n+1) { --c1: #6a5cff; --c2: #c14cf0; }
-  .card:nth-of-type(6n+2) { --c1: #ff6aa2; --c2: #ff9a4d; }
-  .card:nth-of-type(6n+3) { --c1: #25c8e6; --c2: #5b6cf5; }
-  .card:nth-of-type(6n+4) { --c1: #ff9a4d; --c2: #ffd23d; }
-  .card:nth-of-type(6n+5) { --c1: #9b5cf6; --c2: #ff5d9a; }
-  .card:nth-of-type(6n)   { --c1: #2fd6a5; --c2: #25a8e6; }
+  .card:nth-of-type(6n+1) { --c1: #0d4d29; --c2: #528b1d; }
+  .card:nth-of-type(6n+2) { --c1: #1f6f2e; --c2: #c4961f; }
+  .card:nth-of-type(6n+3) { --c1: #138260; --c2: #0d4d29; }
+  .card:nth-of-type(6n+4) { --c1: #528b1d; --c2: #bfa836; }
+  .card:nth-of-type(6n+5) { --c1: #115a3a; --c2: #368641; }
+  .card:nth-of-type(6n)   { --c1: #0a4330; --c2: #1a7a5e; }
 
   /* 아래쪽 제목 영역 */
   .title {
@@ -334,8 +334,8 @@ if(window.wcs) {
     text-align: center;
     font-size: 13px;
     line-height: 1.9;
-    color: #bdb8e6;
-    background: linear-gradient(180deg, #211b4a, #15112f);
+    color: #b5d1bb;
+    background: linear-gradient(180deg, #08170e, #040c07);
   }
 
   .site-footer::before {
@@ -343,11 +343,11 @@ if(window.wcs) {
     position: absolute;
     left: 0; right: 0; top: 0;
     height: 4px;
-    background: linear-gradient(90deg, var(--cyan), var(--indigo), var(--violet), var(--pink), var(--orange));
+    background: linear-gradient(90deg, var(--mint), var(--forest), var(--leaf), var(--lime), var(--sun));
   }
 
   .site-footer a { color: #fff; text-decoration: none; }
-  .site-footer a:hover { color: var(--orange); }
+  .site-footer a:hover { color: var(--sun); }
 
   /* ---------- 작은 화면: 2열 ---------- */
   @media (max-width: 768px) {
@@ -439,7 +439,7 @@ if(window.wcs) {
 </div>
 
 <footer class="site-footer">
-  <p>&copy; 2026 이것저것. All rights reserved.</p>
+  <p>&copy; 2026 비밀오두막. All rights reserved.</p>
   <p><a href="mailto:jskstudio365@gmail.com">jskstudio365@gmail.com</a></p>
 </footer>
 
