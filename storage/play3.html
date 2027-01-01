@@ -316,7 +316,7 @@
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
   /* ---------- 놀이 상자 아래 버튼 (공유 · 다른 놀이) ---------- */
-  .actions { --hover-grad: linear-gradient(105deg, #bdeffa 0%, #d9d3ff 52%, #ffe1c4 100%); }  /* 연한 하늘 → 라벤더 → 살구 */
+  .actions { --hover-grad: linear-gradient(105deg, #bfe9d6 0%, #d3e8a6 52%, #f0dfa0 100%); }  /* 연한 민트 → 연두 → 버터 */
   .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
   .abtn {
     position: relative; isolation: isolate; overflow: hidden;
@@ -333,7 +333,7 @@
     background: var(--hover-grad); opacity: 0; transition: opacity .25s;
   }
   .abtn svg { width: 20px; height: 20px; flex: none; }
-  .abtn:hover, .abtn:focus-visible { transform: translateY(-3px); border-color: #9dbb94; box-shadow: 0 16px 28px -16px rgba(20, 90, 50, .45); }
+  .abtn:hover, .abtn:focus-visible { transform: translateY(-3px); border-color: var(--leaf); box-shadow: 0 16px 28px -16px rgba(20, 90, 50, .45); }
   .abtn:hover::before, .abtn:focus-visible::before { opacity: 1; }
   .abtn:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; }
   @media (max-width: 380px) { .abtn { font-size: 14px; gap: 6px; } }
