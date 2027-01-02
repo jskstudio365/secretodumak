@@ -394,9 +394,7 @@ if(window.wcs) {
 
   <!-- 왼쪽 세로 광고 (화면 고정) -->
   <aside class="side" aria-label="광고">
-    <div class="ad">
-      <iframe src="https://ads-partners.coupang.com/widgets.html?id=1075695&template=carousel&trackingCode=AF8599962&subId=&width=160&height=600&tsource=" width="160" height="600" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe>
-    </div>
+    <div class="ad" data-ad-slot="adSideL"></div>
   </aside>
 
   <!-- 가운데 영역 -->
@@ -440,9 +438,7 @@ if(window.wcs) {
 
   <!-- 오른쪽 세로 광고 (화면 고정) -->
   <aside class="side" aria-label="광고">
-    <div class="ad">
-      <iframe src="https://ads-partners.coupang.com/widgets.html?id=1075695&template=carousel&trackingCode=AF8599962&subId=&width=160&height=600&tsource=" width="160" height="600" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe>
-    </div>
+    <div class="ad" data-ad-slot="adSideR"></div>
   </aside>
 
 </div>
@@ -452,6 +448,14 @@ if(window.wcs) {
   <p><a href="mailto:jskstudio365@gmail.com">jskstudio365@gmail.com</a></p>
 </footer>
 
+<!-- 세로 광고 코드 자리 (160×600): 왼쪽/오른쪽 광고 코드를 각각 아래에 붙여넣으세요 -->
+<template id="adSideL">
+  <iframe src="https://ads-partners.coupang.com/widgets.html?id=1075695&template=carousel&trackingCode=AF8599962&subId=&width=160&height=600&tsource=" width="160" height="600" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe>
+</template>
+<template id="adSideR">
+  <iframe src="https://ads-partners.coupang.com/widgets.html?id=1075695&template=carousel&trackingCode=AF8599962&subId=&width=160&height=600&tsource=" width="160" height="600" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe>
+</template>
+
 <!-- 가로 광고 코드 자리: 광고 코드(iframe 등)를 아래 두 곳에 붙여넣으세요 -->
 <template id="adWidePC">광고 800 × 140<!-- 여기에 800×140 광고 코드를 붙여넣기 --></template>
 <template id="adWideMO">광고 350 × 140<!-- 여기에 350×140 광고 코드를 붙여넣기 --></template>
@@ -460,6 +464,12 @@ if(window.wcs) {
   // 박스 2행마다 가로 광고 배너를 자동 삽입
   // (PC 3열 = 6개마다, 모바일 2열 = 4개마다)
   (function () {
+    // 세로 광고: template에 붙여넣은 광고 코드를 왼쪽/오른쪽 자리에 넣음
+    document.querySelectorAll('[data-ad-slot]').forEach(function (el) {
+      var tpl = document.getElementById(el.getAttribute('data-ad-slot'));
+      if (tpl) el.innerHTML = tpl.innerHTML;
+    });
+
     var grid = document.getElementById('grid');
     var mq = window.matchMedia('(max-width: 768px)');
 
