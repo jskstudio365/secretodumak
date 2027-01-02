@@ -852,62 +852,62 @@ async function drawCard(){
   const F='"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
   const W=1080,H=1300,cv=document.createElement('canvas');cv.width=W;cv.height=H;
   const x=cv.getContext('2d');
-  const grad=(x0,x1)=>{const g=x.createLinearGradient(x0,0,x1,0);g.addColorStop(0,'#5b4cf5');g.addColorStop(.5,'#b04cf0');g.addColorStop(1,'#ff4d8d');return g;};
+  const grad=(x0,x1)=>{const g=x.createLinearGradient(x0,0,x1,0);g.addColorStop(0,'#0d4d29');g.addColorStop(.5,'#1f6f2e');g.addColorStop(1,'#528b1d');return g;};
 
   /* 배경 */
-  x.fillStyle='#f3f1ff';x.fillRect(0,0,W,H);
-  [[100,80,520,'rgba(91,76,245,.25)'],[1000,160,560,'rgba(255,77,141,.22)'],[900,1250,600,'rgba(30,200,232,.22)'],[80,1200,500,'rgba(255,138,61,.18)']].forEach(([cx,cy,r,col])=>{
+  x.fillStyle='#b9cdb3';x.fillRect(0,0,W,H);
+  [[100,80,520,'rgba(13,77,41,.34)'],[1000,160,560,'rgba(82,139,29,.34)'],[900,1250,600,'rgba(19,130,96,.30)'],[80,1200,500,'rgba(196,150,31,.24)']].forEach(([cx,cy,r,col])=>{
     const g=x.createRadialGradient(cx,cy,0,cx,cy,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
   });
 
   /* 상단 제목 */
   x.textAlign='center';x.textBaseline='alphabetic';
   x.fillStyle=grad(380,700);x.font=`900 64px ${F}`;x.fillText('비밀오두막',540,112);
-  x.fillStyle='#1a1633';x.font=`700 34px ${F}`;x.fillText('얼굴로 보는 2027년 운세',540,168);
+  x.fillStyle='#08170e';x.font=`700 34px ${F}`;x.fillText('얼굴로 보는 2027년 운세',540,168);
 
   /* 흰 카드 */
-  x.save();x.shadowColor='rgba(60,40,160,.22)';x.shadowBlur=40;x.shadowOffsetY=16;
+  x.save();x.shadowColor='rgba(20,90,50,.32)';x.shadowBlur=40;x.shadowOffsetY=16;
   x.fillStyle='#fff';rr(x,60,200,960,1040,44);x.fill();x.restore();
 
-  x.fillStyle='#5b4cf5';x.font=`800 30px ${F}`;x.fillText('나의 얼굴형: '+R.shape[0],540,250);
+  x.fillStyle='#0d4d29';x.font=`800 30px ${F}`;x.fillText('나의 얼굴형: '+R.shape[0],540,250);
 
   /* 점수 링 */
   const cx=540,cy=395,rad=120;
   x.lineWidth=22;x.lineCap='round';
-  x.strokeStyle='#e4e0f7';x.beginPath();x.arc(cx,cy,rad,0,Math.PI*2);x.stroke();
+  x.strokeStyle='#dce9d6';x.beginPath();x.arc(cx,cy,rad,0,Math.PI*2);x.stroke();
   x.strokeStyle=grad(cx-rad,cx+rad);x.beginPath();x.arc(cx,cy,rad,-Math.PI/2,-Math.PI/2+Math.PI*2*R.total/100);x.stroke();
   x.fillStyle=grad(cx-70,cx+70);x.font=`900 112px ${F}`;x.fillText(String(R.total),cx,cy+38);
-  x.fillStyle='#6c6890';x.font=`500 26px ${F}`;x.fillText('/ 100',cx,cy+80);
+  x.fillStyle='#3a5443';x.font=`500 26px ${F}`;x.fillText('/ 100',cx,cy+80);
 
   /* 등급 · 의미 */
   let fs=40;x.font=`800 ${fs}px ${F}`;
   while(x.measureText(T.t).width>860&&fs>26){fs-=2;x.font=`800 ${fs}px ${F}`;}
-  x.fillStyle='#1a1633';x.fillText(T.t,cx,586);
-  x.fillStyle='#6c6890';x.font=`500 28px ${F}`;
+  x.fillStyle='#08170e';x.fillText(T.t,cx,586);
+  x.fillStyle='#3a5443';x.font=`500 28px ${F}`;
   wrapCenter(x,T.m,cx,642,800,42,2);
 
   /* 분야별 점수 */
   R.cats.forEach((c,i)=>{
     const bw=430,bh=118,bx=100+(i%2)*(bw+20),by=770+Math.floor(i/2)*(bh+16);
-    x.fillStyle='#f3f1ff';rr(x,bx,by,bw,bh,24);x.fill();
-    x.textAlign='left';x.fillStyle='#1a1633';x.font=`700 30px ${F}`;x.fillText(c.name,bx+28,by+50);
-    x.textAlign='right';x.fillStyle='#5b4cf5';x.font=`900 44px ${F}`;x.fillText(String(c.score),bx+bw-28,by+54);
+    x.fillStyle='#eaf2e6';rr(x,bx,by,bw,bh,24);x.fill();
+    x.textAlign='left';x.fillStyle='#08170e';x.font=`700 30px ${F}`;x.fillText(c.name,bx+28,by+50);
+    x.textAlign='right';x.fillStyle='#0d4d29';x.font=`900 44px ${F}`;x.fillText(String(c.score),bx+bw-28,by+54);
     x.fillStyle='#fff';rr(x,bx+28,by+78,bw-56,14,7);x.fill();
     x.fillStyle=grad(bx+28,bx+bw-28);rr(x,bx+28,by+78,Math.max(14,(bw-56)*c.score/100),14,7);x.fill();
   });
 
   /* 월별 흐름 */
-  x.textAlign='left';x.fillStyle='#1a1633';x.font=`700 28px ${F}`;x.fillText('월별 흐름',100,1068);
+  x.textAlign='left';x.fillStyle='#08170e';x.font=`700 28px ${F}`;x.fillText('월별 흐름',100,1068);
   const mx=Math.max(...R.mon),mn=Math.min(...R.mon),baseY=1185,maxH=85,colW=880/12;
   R.mon.forEach((v,i)=>{
     const h=Math.max(6,v/100*maxH),bx=100+i*colW+(colW-36)/2,by=baseY-h;
     let col;
-    if(v===mx&&R.mon.indexOf(mx)===i) col='#ff4d8d';
-    else if(v===mn&&R.mon.indexOf(mn)===i) col='#cfc9ee';
-    else{col=x.createLinearGradient(0,by,0,baseY);col.addColorStop(0,'#1ec8e8');col.addColorStop(1,'#5b4cf5');}
+    if(v===mx&&R.mon.indexOf(mx)===i) col='#c4961f';
+    else if(v===mn&&R.mon.indexOf(mn)===i) col='#a3bb9b';
+    else{col=x.createLinearGradient(0,by,0,baseY);col.addColorStop(0,'#138260');col.addColorStop(1,'#0d4d29');}
     x.fillStyle=col;rr(x,bx,by,36,h,9);x.fill();
-    x.textAlign='center';x.fillStyle='#1a1633';x.font=`700 18px ${F}`;x.fillText(String(v),bx+18,by-8);
-    x.fillStyle='#6c6890';x.font=`500 20px ${F}`;x.fillText(String(i+1),bx+18,baseY+26);
+    x.textAlign='center';x.fillStyle='#08170e';x.font=`700 18px ${F}`;x.fillText(String(v),bx+18,by-8);
+    x.fillStyle='#3a5443';x.font=`500 20px ${F}`;x.fillText(String(i+1),bx+18,baseY+26);
   });
 
   return cv;
