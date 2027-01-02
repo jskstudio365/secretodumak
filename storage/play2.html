@@ -143,20 +143,38 @@
     justify-content: center;
     width: 100%;
     height: 100%;
-    border: 1.5px dashed var(--ad-line);
-    border-radius: 14px;
-    background: rgba(255, 255, 255, .6);
     -webkit-backdrop-filter: blur(6px);
             backdrop-filter: blur(6px);
     color: var(--muted);
-    font-size: 13px;
+    font-size: 6px;
     letter-spacing: 0.02em;
     text-align: center;
-    visibility: hidden;
   }
 
-  .ad-wide { height: 90px; margin-top: 32px; }
-  @media (max-width: 768px) { .ad-wide { height: 100px; } }
+  /* 가로 광고: 기본 800 × 140 고정, 화면이 800px 미만이면 350 × 140 */
+  .ad-wide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 32px;
+  }
+  .ad-wide .ad { flex: 0 0 auto; width: 800px; height: 140px; }
+  .ad-wide .ad-mo { display: none; }
+
+  /* 쿠팡 파트너스 안내 문구 (가로 광고 아래, 가운데 정렬) */
+  .ad-note {
+    margin-top: 8px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  @media (max-width: 799px) {
+    .ad-wide .ad-pc { display: none; }
+    .ad-wide .ad-mo { display: flex; width: 350px; height: 140px; }
+    .ad-note span { display: block; }   /* 350px 배너: 두 줄로 나눔 */
+  }
 
   /* ---------- 운세 영역 ---------- */
   .page-title { text-align: center; margin-bottom: 26px; }
@@ -412,7 +430,7 @@
 <div class="page">
 
   <aside class="side" aria-label="광고">
-    <div class="ad">광고<br>160 × 600</div>
+    <div class="ad" data-ad-slot="adSideL"></div>
   </aside>
 
   <main>
@@ -451,12 +469,14 @@
 
     <!-- 운세 박스와 푸터 사이 가로 광고 -->
     <div class="ad-wide" aria-label="광고">
-      <div class="ad">광고 &nbsp;가로 배너</div>
+      <div class="ad ad-pc" data-ad-slot="adWidePC"></div>
+      <div class="ad ad-mo" data-ad-slot="adWideMO"></div>
+      <p class="ad-note"><span>이 포스팅은 쿠팡 파트너스 활동의 일환으로,</span> <span>이에 따른 일정액의 수수료를 제공받습니다.</span></p>
     </div>
   </main>
 
   <aside class="side" aria-label="광고">
-    <div class="ad">광고<br>160 × 600</div>
+    <div class="ad" data-ad-slot="adSideR"></div>
   </aside>
 
 </div>
@@ -465,6 +485,31 @@
   <p>&copy; 2026 비밀오두막. All rights reserved.</p>
   <p><a href="mailto:jskstudio365@gmail.com">jskstudio365@gmail.com</a></p>
 </footer>
+
+<!-- 세로 광고 코드 자리 (160×600): 왼쪽/오른쪽 광고 코드를 각각 아래에 붙여넣으세요 -->
+<template id="adSideL">
+  <iframe src="https://ads-partners.coupang.com/widgets.html?id=1075695&template=carousel&trackingCode=AF8599962&subId=&width=160&height=600&tsource=" width="160" height="600" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe>
+</template>
+<template id="adSideR">
+  <iframe src="https://ads-partners.coupang.com/widgets.html?id=1075695&template=carousel&trackingCode=AF8599962&subId=&width=160&height=600&tsource=" width="160" height="600" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe>
+</template>
+
+<!-- 가로 광고 코드 자리: 광고 코드(iframe 등)를 아래 두 곳에 붙여넣으세요 -->
+<template id="adWidePC">
+  <iframe src="https://ads-partners.coupang.com/widgets.html?id=1075744&template=carousel&trackingCode=AF8599962&subId=&width=800&height=140&tsource=" width="800" height="140" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe>
+</template>
+<template id="adWideMO">
+  <iframe src="https://ads-partners.coupang.com/widgets.html?id=1075750&template=carousel&trackingCode=AF8599962&subId=&width=350&height=140&tsource=" width="350" height="140" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe>
+</template>
+
+<script>
+  // 광고: 위 template에 붙여넣은 광고 코드를 각 광고 자리에 넣음
+  document.querySelectorAll('[data-ad-slot]').forEach(function (el) {
+    var tpl = document.getElementById(el.getAttribute('data-ad-slot'));
+    if (tpl) el.innerHTML = tpl.innerHTML;
+  });
+</script>
+
 
 <script>
 /* ---------- 얼굴 계측 (478개 3D 랜드마크) ---------- */
