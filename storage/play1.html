@@ -218,6 +218,22 @@
   }
   .field input:focus, .field select:focus { border-color: var(--forest); }
 
+  /* 생년월일 직접 입력 (년 · 월 · 일) */
+  .dob { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 10px; }
+  .dob-cell {
+    display: flex; align-items: center; gap: 6px; min-width: 0;
+    padding-right: 14px; background: var(--bg);
+    border: 2px solid transparent; border-radius: 14px; transition: border-color .2s;
+  }
+  .dob-cell:focus-within { border-color: var(--forest); }
+  .dob-cell input {
+    flex: 1; width: 100%; min-width: 0; padding: 14px 0 14px 16px;
+    font: inherit; font-size: 16px; color: var(--ink);
+    background: transparent; border: 0; outline: none;
+  }
+  .dob-cell input::placeholder { color: var(--muted); opacity: .55; }
+  .dob-cell span { font-weight: 700; color: var(--muted); }
+
   .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .seg input { position: absolute; opacity: 0; pointer-events: none; }
   .seg label {
@@ -422,8 +438,18 @@
 
     <section class="card" id="formCard">
       <div class="field">
-        <label for="birth">태어난 날짜 (양력)</label>
-        <input type="date" id="birth" min="1930-01-01" max="2026-12-31" value="1995-01-01">
+        <label for="bYear">태어난 날짜 (양력)</label>
+        <div class="dob">
+          <div class="dob-cell">
+            <input type="text" id="bYear" inputmode="numeric" maxlength="4" placeholder="1995" autocomplete="bday-year" aria-label="태어난 해"><span>년</span>
+          </div>
+          <div class="dob-cell">
+            <input type="text" id="bMonth" inputmode="numeric" maxlength="2" placeholder="01" autocomplete="bday-month" aria-label="태어난 달"><span>월</span>
+          </div>
+          <div class="dob-cell">
+            <input type="text" id="bDay" inputmode="numeric" maxlength="2" placeholder="01" autocomplete="bday-day" aria-label="태어난 일"><span>일</span>
+          </div>
+        </div>
       </div>
       <div class="field">
         <span class="lbl">성별</span>
@@ -703,11 +729,29 @@ hourSel.innerHTML='<option value="-1">모름</option>'+
     return `<option value="${h}">${pad(h)}시~${pad((h+1)%24)}시(${BR[b]}시)</option>`;
   }).join('');
 
+// 생년월일 직접 입력: 숫자만 입력, 자리수를 채우면 다음 칸으로 이동
+(()=>{
+  const Y=$('bYear'), M=$('bMonth'), D=$('bDay');
+  const onlyDigits=el=>{el.value=el.value.replace(/\D/g,'');};
+  Y.addEventListener('input',()=>{onlyDigits(Y); if(Y.value.length===4) M.focus();});
+  M.addEventListener('input',()=>{onlyDigits(M); if(M.value.length===2||(M.value.length===1&&Number(M.value)>1)) D.focus();});
+  D.addEventListener('input',()=>onlyDigits(D));
+  [[M,Y],[D,M]].forEach(([el,prev])=>el.addEventListener('keydown',e=>{
+    if(e.key==='Backspace'&&el.value==='') prev.focus();
+  }));
+  [Y,M,D].forEach(el=>el.addEventListener('keydown',e=>{
+    if(e.key==='Enter') $('go').click();
+  }));
+})();
+
 $('go').addEventListener('click',()=>{
-  const v=$('birth').value, err=$('err');
-  if(!v){err.textContent='태어난 날짜를 선택해 주세요.';return;}
-  const [y,m,d]=v.split('-').map(Number);
-  if(y<1930||y>2026){err.textContent='1930년부터 2026년 사이의 날짜를 선택해 주세요.';return;}
+  const yS=$('bYear').value.trim(), mS=$('bMonth').value.trim(), dS=$('bDay').value.trim(), err=$('err');
+  if(!yS||!mS||!dS){err.textContent='태어난 날짜(년·월·일)를 모두 입력해 주세요.';return;}
+  const y=Number(yS), m=Number(mS), d=Number(dS);
+  if(yS.length<4||y<1930||y>2026){err.textContent='태어난 해는 1930년부터 2026년 사이로 4자리 입력해 주세요.';return;}
+  if(m<1||m>12){err.textContent='월은 1부터 12 사이로 입력해 주세요.';return;}
+  const last=new Date(y,m,0).getDate();
+  if(d<1||d>last){err.textContent=`${y}년 ${m}월은 ${last}일까지 있어요.`;return;}
   err.textContent='';
   const gender=document.querySelector('input[name=gender]:checked').value;
   const h=Number(hourSel.value);
