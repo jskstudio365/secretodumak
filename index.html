@@ -457,8 +457,12 @@ if(window.wcs) {
 </template>
 
 <!-- 가로 광고 코드 자리: 광고 코드(iframe 등)를 아래 두 곳에 붙여넣으세요 -->
-<template id="adWidePC">광고 800 × 140<!-- 여기에 800×140 광고 코드를 붙여넣기 --></template>
-<template id="adWideMO">광고 350 × 140<!-- 여기에 350×140 광고 코드를 붙여넣기 --></template>
+<template id="adWidePC">
+  <iframe src="https://ads-partners.coupang.com/widgets.html?id=1075744&template=carousel&trackingCode=AF8599962&subId=&width=800&height=140&tsource=" width="800" height="140" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe>
+</template>
+<template id="adWideMO">
+  <iframe src="https://ads-partners.coupang.com/widgets.html?id=1075750&template=carousel&trackingCode=AF8599962&subId=&width=350&height=140&tsource=" width="350" height="140" frameborder="0" scrolling="no" referrerpolicy="unsafe-url"></iframe>
+</template>
 
 <script>
   // 박스 2행마다 가로 광고 배너를 자동 삽입
